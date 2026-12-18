@@ -5,7 +5,7 @@ use wasm_bindgen::prelude::*;
 
 /// RGBA color with components in 0.0-1.0 range.
 #[derive(Debug, Clone, Copy, PartialEq, Serialize, Deserialize)]
-#[wasm_bindgen(getter_with_clone)]
+#[wasm_bindgen]
 pub struct Color {
     pub r: f32,
     pub g: f32,

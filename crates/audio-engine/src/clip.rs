@@ -81,12 +81,12 @@ impl AudioClip {
         let clip_local_time = timeline_time - self.start_time;
 
         // Check for volume keyframes first
-        if let Some(ref keyframes) = self.keyframes {
-            if let Some(track) = keyframes.get("volume") {
-                let volume = evaluate_keyframes(&track.keyframes, clip_local_time);
-                // Keyframes override fade system, but still multiply by base gain
-                return volume * self.gain;
-            }
+        if let Some(ref keyframes) = self.keyframes
+            && let Some(track) = keyframes.get("volume")
+        {
+            let volume = evaluate_keyframes(&track.keyframes, clip_local_time);
+            // Keyframes override fade system, but still multiply by base gain
+            return volume * self.gain;
         }
 
         // Fall back to legacy fade system

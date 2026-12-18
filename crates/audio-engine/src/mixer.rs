@@ -411,10 +411,10 @@ impl AudioMixer {
 
             // Find the outgoing clip
             let outgoing_clip = self.clips.iter().find(|c| c.id == ct.outgoing_clip_id);
-            if let Some(outgoing) = outgoing_clip {
-                if let Some(info) = ct.check_clip(clip, outgoing, self.current_time) {
-                    return info.get_gain();
-                }
+            if let Some(outgoing) = outgoing_clip
+                && let Some(info) = ct.check_clip(clip, outgoing, self.current_time)
+            {
+                return info.get_gain();
             }
         }
 
@@ -455,24 +455,24 @@ fn resolve_effect_keyframes(
     }
 
     // Compressor keyframes
-    if let Some(ref mut comp) = resolved.compressor {
-        if let Some(track) = keyframes.get("compressorThreshold") {
-            comp.threshold = evaluate_keyframes(&track.keyframes, clip_local_time) as f32;
-        }
+    if let Some(ref mut comp) = resolved.compressor
+        && let Some(track) = keyframes.get("compressorThreshold")
+    {
+        comp.threshold = evaluate_keyframes(&track.keyframes, clip_local_time) as f32;
     }
 
     // Noise gate keyframes
-    if let Some(ref mut gate) = resolved.noise_gate {
-        if let Some(track) = keyframes.get("noiseGateThreshold") {
-            gate.threshold = evaluate_keyframes(&track.keyframes, clip_local_time) as f32;
-        }
+    if let Some(ref mut gate) = resolved.noise_gate
+        && let Some(track) = keyframes.get("noiseGateThreshold")
+    {
+        gate.threshold = evaluate_keyframes(&track.keyframes, clip_local_time) as f32;
     }
 
     // Reverb keyframes
-    if let Some(ref mut reverb) = resolved.reverb {
-        if let Some(track) = keyframes.get("reverbDryWet") {
-            reverb.dry_wet = evaluate_keyframes(&track.keyframes, clip_local_time) as f32;
-        }
+    if let Some(ref mut reverb) = resolved.reverb
+        && let Some(track) = keyframes.get("reverbDryWet")
+    {
+        reverb.dry_wet = evaluate_keyframes(&track.keyframes, clip_local_time) as f32;
     }
 
     resolved
