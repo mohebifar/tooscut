@@ -7,7 +7,7 @@ use wasm_bindgen::prelude::*;
 /// Cubic bezier control points [x1, y1, x2, y2].
 /// Controls the acceleration curve of animations and transitions.
 #[derive(Debug, Clone, Copy, PartialEq, Serialize, Deserialize)]
-#[wasm_bindgen(getter_with_clone)]
+#[wasm_bindgen]
 pub struct CubicBezier {
     pub x1: f32,
     pub y1: f32,

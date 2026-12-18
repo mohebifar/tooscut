@@ -550,11 +550,11 @@ impl ColorGradingUniforms {
             // we want corrections to operate in linear space.
             uniforms.flags |= FLAG_INPUT_CST;
             uniforms.input_cst = color_space_to_u32(from_space);
-            if let Some(g) = from_gamut {
-                if *g != tooscut_types::Gamut::Rec709 {
-                    uniforms.flags |= FLAG_INPUT_GAMUT;
-                    uniforms.input_gamut = gamut_to_u32(g);
-                }
+            if let Some(g) = from_gamut
+                && *g != tooscut_types::Gamut::Rec709
+            {
+                uniforms.flags |= FLAG_INPUT_GAMUT;
+                uniforms.input_gamut = gamut_to_u32(g);
             }
         }
         // Last CST node: use to_space/to_gamut as output transforms
@@ -566,11 +566,11 @@ impl ColorGradingUniforms {
             // the target transfer function (e.g. linear → sRGB gamma).
             uniforms.flags |= FLAG_OUTPUT_CST;
             uniforms.output_cst = color_space_to_u32(to_space);
-            if let Some(g) = to_gamut {
-                if *g != tooscut_types::Gamut::Rec709 {
-                    uniforms.flags |= FLAG_OUTPUT_GAMUT;
-                    uniforms.output_gamut = gamut_to_u32(g);
-                }
+            if let Some(g) = to_gamut
+                && *g != tooscut_types::Gamut::Rec709
+            {
+                uniforms.flags |= FLAG_OUTPUT_GAMUT;
+                uniforms.output_gamut = gamut_to_u32(g);
             }
         }
 

@@ -128,11 +128,11 @@ impl TextureManager {
         data: &[u8],
     ) -> Result<()> {
         // Check if we can reuse existing texture
-        if let Some(existing) = self.textures.get(texture_id) {
-            if existing.width == width && existing.height == height {
-                existing.update(queue, data);
-                return Ok(());
-            }
+        if let Some(existing) = self.textures.get(texture_id)
+            && existing.width == width && existing.height == height
+        {
+            existing.update(queue, data);
+            return Ok(());
         }
 
         // Create new texture

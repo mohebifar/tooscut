@@ -44,8 +44,8 @@ impl BiquadCoeffs {
         let w0 = 2.0 * PI * freq / sample_rate;
         let cos_w0 = w0.cos();
         let sin_w0 = w0.sin();
-        // S = 1.0 (slope parameter)
-        let alpha = sin_w0 / 2.0 * ((a + 1.0 / a) * (1.0 / 1.0 - 1.0) + 2.0).sqrt();
+        // Shelf slope S = 1, so (a + 1/a) * (1/S - 1) + 2 simplifies to 2.
+        let alpha = sin_w0 / 2.0 * 2.0_f64.sqrt();
         let two_sqrt_a_alpha = 2.0 * a.sqrt() * alpha;
 
         let a0 = (a + 1.0) + (a - 1.0) * cos_w0 + two_sqrt_a_alpha;
@@ -73,7 +73,8 @@ impl BiquadCoeffs {
         let w0 = 2.0 * PI * freq / sample_rate;
         let cos_w0 = w0.cos();
         let sin_w0 = w0.sin();
-        let alpha = sin_w0 / 2.0 * ((a + 1.0 / a) * (1.0 / 1.0 - 1.0) + 2.0).sqrt();
+        // Shelf slope S = 1, so (a + 1/a) * (1/S - 1) + 2 simplifies to 2.
+        let alpha = sin_w0 / 2.0 * 2.0_f64.sqrt();
         let two_sqrt_a_alpha = 2.0 * a.sqrt() * alpha;
 
         let a0 = (a + 1.0) - (a - 1.0) * cos_w0 + two_sqrt_a_alpha;

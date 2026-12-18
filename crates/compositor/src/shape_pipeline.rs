@@ -136,7 +136,7 @@ impl ShapeUniforms {
         canvas_height: f32,
     ) -> f32 {
         let mut opacity = 1.0;
-        if let Some(ref t_in) = transition_in {
+        if let Some(t_in) = transition_in {
             let e = TransitionEffect::calculate(
                 t_in.transition.transition_type,
                 t_in.eased_progress(),
@@ -146,7 +146,7 @@ impl ShapeUniforms {
             );
             opacity *= e.opacity;
         }
-        if let Some(ref t_out) = transition_out {
+        if let Some(t_out) = transition_out {
             let e = TransitionEffect::calculate(
                 t_out.transition.transition_type,
                 1.0 - t_out.eased_progress(),
