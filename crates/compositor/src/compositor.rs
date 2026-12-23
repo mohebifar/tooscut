@@ -694,23 +694,23 @@ impl Compositor {
             let text_items: Vec<TextLayerData> = items
                 .iter()
                 .filter_map(|item| {
-                    if item.z_index() == z {
-                        if let RenderItem::Text(t) = item {
-                            let cw = self.width as f32;
-                            let ch = self.height as f32;
-                            let t_opacity = ShapeUniforms::transition_opacity(
-                                &t.transition_in,
-                                &t.transition_out,
-                                cw,
-                                ch,
-                            );
-                            if t_opacity < 1.0 {
-                                let mut modified = (*t).clone();
-                                modified.opacity *= t_opacity;
-                                return Some(modified);
-                            }
-                            return Some((*t).clone());
+                    if item.z_index() == z
+                        && let RenderItem::Text(t) = item
+                    {
+                        let cw = self.width as f32;
+                        let ch = self.height as f32;
+                        let t_opacity = ShapeUniforms::transition_opacity(
+                            &t.transition_in,
+                            &t.transition_out,
+                            cw,
+                            ch,
+                        );
+                        if t_opacity < 1.0 {
+                            let mut modified = (*t).clone();
+                            modified.opacity *= t_opacity;
+                            return Some(modified);
                         }
+                        return Some((*t).clone());
                     }
                     None
                 })
@@ -813,18 +813,17 @@ impl Compositor {
         // This is necessary because glyphon's prepare() overwrites internal
         // vertex/index buffers — calling it multiple times with deferred wgpu
         // command encoding means only the last call's data survives.
-        if !all_text_items.is_empty() {
-            if let Some(ref mut text_renderer) = self.text_renderer {
-                if let Err(e) = text_renderer.render_layers(
-                    &self.device,
-                    &self.queue,
-                    encoder,
-                    view,
-                    &all_text_items,
-                ) {
-                    log::error!("Text rendering failed: {}", e);
-                }
-            }
+        if !all_text_items.is_empty()
+            && let Some(ref mut text_renderer) = self.text_renderer
+            && let Err(e) = text_renderer.render_layers(
+                &self.device,
+                &self.queue,
+                encoder,
+                view,
+                &all_text_items,
+            )
+        {
+            log::error!("Text rendering failed: {}", e);
         }
 
         // Handle case where there are no items at all
@@ -1135,14 +1134,14 @@ impl Compositor {
                     t_in.eased_progress(),
                 );
             }
-        } else if let Some(ref t_out) = layer.transition_out {
-            if t_out.transition.transition_type.is_wipe() {
-                // For transition-out: progress 0→1 hides the clip, so invert
-                uniforms = uniforms.with_transition(
-                    t_out.transition.transition_type,
-                    1.0 - t_out.eased_progress(),
-                );
-            }
+        } else if let Some(ref t_out) = layer.transition_out
+            && t_out.transition.transition_type.is_wipe()
+        {
+            // For transition-out: progress 0→1 hides the clip, so invert
+            uniforms = uniforms.with_transition(
+                t_out.transition.transition_type,
+                1.0 - t_out.eased_progress(),
+            );
         }
 
         // Create a per-layer uniform buffer with data immediately available.
